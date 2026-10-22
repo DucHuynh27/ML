@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng thuật toán k-NN</title>
+  <style>
+    /* ── Reset & tokens ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --surface:    #fcfcfb;
+      --surface-2:  #f2f2f0;
+      --border:     #e0e0dc;
+      --ink-1:      #1a1a18;
+      --ink-2:      #4a4a46;
+      --ink-muted:  #8a8a84;
+
+      /* Validated categorical palette: #d94f4f · #4a7fd4 · #1a8c52 */
+      --c0: #d94f4f;   /* Nhãn A – đỏ  */
+      --c1: #4a7fd4;   /* Nhãn B – xanh dương */
+      --c2: #1a8c52;   /* Nhãn C – xanh lá */
+
+      --c0-alpha: rgba(217,79,79,.15);
+      --c1-alpha: rgba(74,127,212,.15);
+      --c2-alpha: rgba(26,140,82,.15);
+
+      --accent:   #4a7fd4;
+      --query:    #8b5cf6;   /* điểm truy vấn */
+
+      --radius: 10px;
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--surface-2);
+      color: var(--ink-1);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    /* ── Layout ─────────────────────────────────────────────────────── */
+    .page-title {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 4px;
+    }
+    .page-sub {
+      text-align: center;
+      color: var(--ink-2);
+      font-size: .9rem;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* ── Cards ──────────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card-title {
+      font-size: .78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    /* ── Controls ───────────────────────────────────────────────────── */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    label { font-size: .85rem; color: var(--ink-2); }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    input[type=range] {
+      width: 120px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .val-badge {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary  { background: var(--accent); color: #fff; }
+    .btn-primary:hover  { background: #3a6fc4; }
+    .btn-success  { background: #1a8c52; color: #fff; }
+    .btn-success:hover  { background: #157042; }
+    .btn-ghost    { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
+    .btn-ghost:hover    { background: var(--border); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+    /* ── Canvas wrapper ─────────────────────────────────────────────── */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: crosshair;
+      background: var(--surface);
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    /* ── Tooltip ────────────────────────────────────────────────────── */
+    #tooltip {
+      position: fixed;
+      padding: 8px 12px;
+      background: var(--ink-1);
+      color: #fff;
+      font-size: .78rem;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .15s;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    /* ── Status bar ─────────────────────────────────────────────────── */
+    #status {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      font-size: .84rem;
+      color: var(--ink-2);
+      min-height: 38px;
+      line-height: 1.5;
+    }
+    #status strong { color: var(--ink-1); }
+
+    /* ── Legend ─────────────────────────────────────────────────────── */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 10px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .82rem;
+      color: var(--ink-2);
+    }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-shape {
+      width: 12px; height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ── Side panel ─────────────────────────────────────────────────── */
+    .side-stack { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ── Steps list ─────────────────────────────────────────────────── */
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      opacity: .35;
+      transition: opacity .3s;
+    }
+    .step.active { opacity: 1; }
+    .step-num {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem; font-weight: 700; color: var(--ink-muted);
+    }
+    .step.active .step-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .step-body { font-size: .83rem; color: var(--ink-2); line-height: 1.45; }
+    .step-body strong { color: var(--ink-1); }
+
+    /* ── Result panel ───────────────────────────────────────────────── */
+    #result-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .result-label {
+      font-size: .78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--ink-muted);
+    }
+    .result-value {
+      font-size: 1.9rem; font-weight: 800; line-height: 1;
+    }
+    .bar-group { display: flex; flex-direction: column; gap: 6px; }
+    .bar-item {
+      display: grid;
+      grid-template-columns: 60px 1fr 36px;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+    .bar-pct { color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* ── Distance table ─────────────────────────────────────────────── */
+    .dist-table-wrap {
+      overflow-x: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .78rem;
+    }
+    th, td {
+      padding: 6px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row td { background: rgba(138,92,246,.08); font-weight: 600; }
+    .dot-cell { display: flex; align-items: center; gap: 6px; }
+    .mini-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Responsive ─────────────────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<h1 class="page-title">Mô phỏng thuật toán k-NN</h1>
+<p class="page-sub">100 điểm · 3 nhãn · Nhấp vào biểu đồ để phân loại điểm mới</p>
+
+<div id="tooltip"></div>
+
+<div class="grid">
+
+  <!-- ── Biểu đồ chính ─────────────────────────────────────────────── -->
+  <div>
+    <div class="card">
+      <div class="card-title">Không gian đặc trưng</div>
+
+      <!-- Thanh điều khiển -->
+      <div class="controls-row">
+        <label>k =</label>
+        <div class="slider-wrap">
+          <input type="range" id="kSlider" min="1" max="15" value="5" />
+          <span class="val-badge" id="kVal">5</span>
+        </div>
+
+        <button class="btn btn-ghost" id="btnRegen">↺ Tạo dữ liệu mới</button>
+        <button class="btn btn-success" id="btnDemo" title="Chạy demo tự động">▶ Demo tự động</button>
+        <button class="btn btn-ghost" id="btnReset" disabled>✕ Xoá điểm truy vấn</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+
+      <!-- Diễn giải trạng thái -->
+      <div id="status">💡 <strong>Nhấp vào biểu đồ</strong> để chọn một điểm cần phân loại. k-NN sẽ tìm
+        k điểm huấn luyện gần nhất và bỏ phiếu nhãn.</div>
+
+      <!-- Chú thích -->
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--c0)"></div>Nhãn A
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--c1)"></div>Nhãn B
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--c2)"></div>Nhãn C
+        </div>
+        <div class="legend-item">
+          <svg class="legend-shape" viewBox="0 0 12 12">
+            <polygon points="6,1 11,11 1,11" fill="var(--query)" stroke="#fff" stroke-width="1"/>
+          </svg>Điểm truy vấn
+        </div>
+        <div class="legend-item">
+          <svg class="legend-shape" viewBox="0 0 12 12">
+            <circle cx="6" cy="6" r="5" fill="none" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          </svg>k-NN vùng
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Bảng bên ───────────────────────────────────────────────────── -->
+  <div class="side-stack">
+
+    <!-- Các bước thuật toán -->
+    <div class="card">
+      <div class="card-title">Các bước thuật toán</div>
+      <ol class="steps" id="stepList">
+        <li class="step active" id="s1">
+          <div class="step-num">1</div>
+          <div class="step-body"><strong>Chuẩn bị tập huấn luyện</strong><br>
+            100 điểm được gán nhãn A, B, C ngẫu nhiên trong không gian 2D.</div>
+        </li>
+        <li class="step" id="s2">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong>Chọn điểm truy vấn</strong><br>
+            Nhấp vào biểu đồ để chọn điểm <em>x*</em> cần phân loại.</div>
+        </li>
+        <li class="step" id="s3">
+          <div class="step-num">3</div>
+          <div class="step-body"><strong>Tính khoảng cách Euclid</strong><br>
+            d(x*, xᵢ) = √((x₁−xᵢ₁)² + (x₂−xᵢ₂)²) với toàn bộ tập huấn luyện.</div>
+        </li>
+        <li class="step" id="s4">
+          <div class="step-num">4</div>
+          <div class="step-body"><strong>Chọn k điểm gần nhất</strong><br>
+            Sắp xếp và lấy <strong id="kInStep">k=5</strong> điểm nhỏ nhất. Vẽ vòng tròn bán kính tương ứng.</div>
+        </li>
+        <li class="step" id="s5">
+          <div class="step-num">5</div>
+          <div class="step-body"><strong>Bỏ phiếu đa số</strong><br>
+            Nhãn được chọn = nhãn xuất hiện nhiều nhất trong k hàng xóm.</div>
+        </li>
+        <li class="step" id="s6">
+          <div class="step-num">6</div>
+          <div class="step-body"><strong>Kết quả phân loại</strong><br>
+            Điểm truy vấn được gán nhãn dự đoán với tỉ lệ phiếu bầu.</div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Kết quả -->
+    <div class="card">
+      <div class="card-title">Kết quả phân loại</div>
+      <div id="result-box">
+        <div>
+          <div class="result-label">Nhãn dự đoán</div>
+          <div class="result-value" id="predLabel">—</div>
+        </div>
+        <div>
+          <div class="result-label">Tỉ lệ bỏ phiếu</div>
+          <div class="bar-group" id="votesBars"></div>
+        </div>
+        <div>
+          <div class="result-label">k hàng xóm gần nhất</div>
+          <div class="dist-table-wrap">
+            <table id="distTable">
+              <thead>
+                <tr><th>#</th><th>Nhãn</th><th>Khoảng cách</th></tr>
+              </thead>
+              <tbody id="distBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div id="result-placeholder" style="color:var(--ink-muted);font-size:.84rem">
+        Chưa có điểm truy vấn. Nhấp vào biểu đồ để bắt đầu.
+      </div>
+    </div>
+
+  </div><!-- /side-stack -->
+</div><!-- /grid -->
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   k-NN Simulation — vanilla JS, Canvas 2D
+   ═══════════════════════════════════════════════════════════════════════ */
+
+const COLORS  = ['#d94f4f', '#4a7fd4', '#1a8c52'];
+const ALPHA_BG= ['rgba(217,79,79,.12)','rgba(74,127,212,.12)','rgba(26,140,82,.12)'];
+const LABELS  = ['A','B','C'];
+const QUERY_C = '#8b5cf6';
+const N       = 100;
+
+// ── Canvas setup ──────────────────────────────────────────────────────
+const cvs  = document.getElementById('chart');
+const ctx  = cvs.getContext('2d');
+const DPR  = window.devicePixelRatio || 1;
+const PAD  = 28;
+
+function resizeCanvas() {
+  const rect = cvs.parentElement.getBoundingClientRect();
+  cvs.width  = rect.width  * DPR;
+  cvs.height = rect.height * DPR;
+  ctx.scale(DPR, DPR);
+}
+
+// ── State ──────────────────────────────────────────────────────────────
+let data    = [];   // [{x,y,label}]
+let query   = null; // {x,y} in data coords
+let kNeigh  = [];   // indices into data
+let kVal    = 5;
+let animId  = null;
+let demoRunning = false;
+
+// ── Data generation ───────────────────────────────────────────────────
+function generateData() {
+  data = [];
+  // 3 clusters roughly placed; we then add noise so boundaries blur
+  const centres = [[0.3,0.3],[0.7,0.3],[0.5,0.75]];
+  for (let i = 0; i < N; i++) {
+    const cls = i % 3;
+    const cx  = centres[cls][0];
+    const cy  = centres[cls][1];
+    const x   = clamp(cx + randn() * 0.17, 0.02, 0.98);
+    const y   = clamp(cy + randn() * 0.17, 0.02, 0.98);
+    data.push({ x, y, label: cls });
+  }
+  query  = null;
+  kNeigh = [];
+}
+
+function randn() {
+  // Box–Muller
+  return Math.sqrt(-2*Math.log(Math.random())) * Math.cos(2*Math.PI*Math.random());
+}
+function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+
+// ── Coordinate helpers ─────────────────────────────────────────────────
+function toPixel(norm) {
+  const W = cvs.width  / DPR;
+  const H = cvs.height / DPR;
+  return { px: PAD + norm.x*(W-2*PAD), py: PAD + (1-norm.y)*(H-2*PAD) };
+}
+function toNorm(px,py) {
+  const W = cvs.width  / DPR;
+  const H = cvs.height / DPR;
+  return { x: (px-PAD)/(W-2*PAD), y: 1-(py-PAD)/(H-2*PAD) };
+}
+
+// ── Euclidean distance ─────────────────────────────────────────────────
+function dist(a,b){ return Math.hypot(a.x-b.x, a.y-b.y); }
+
+// ── k-NN algorithm ────────────────────────────────────────────────────
+function runKNN(q, k) {
+  const ranked = data
+    .map((d,i) => ({ i, d: dist(q, d) }))
+    .sort((a,b) => a.d-b.d);
+  return ranked.slice(0,k);
+}
+
+// ── Animation state for drawing ───────────────────────────────────────
+let animProgress = 0;  // 0→1 radius reveal
+let lineProgress = 0;  // 0→1 connector reveal
+let frameTarget  = 0;
+let animPhase    = 'idle'; // idle | lines | circle | done
+
+function startAnim() {
+  animPhase    = 'lines';
+  lineProgress = 0;
+  animProgress = 0;
+  if (animId) cancelAnimationFrame(animId);
+  frameTarget  = performance.now();
+  animId = requestAnimationFrame(animLoop);
+}
+
+function animLoop(now) {
+  const dt = Math.min((now - frameTarget)/1000, .1);
+  frameTarget = now;
+
+  if (animPhase === 'lines') {
+    lineProgress = Math.min(lineProgress + dt * 2.2, 1);
+    if (lineProgress >= 1) { animPhase = 'circle'; }
+  } else if (animPhase === 'circle') {
+    animProgress = Math.min(animProgress + dt * 2.5, 1);
+    if (animProgress >= 1) { animPhase = 'done'; }
+  }
+
+  draw();
+
+  if (animPhase !== 'done') {
+    animId = requestAnimationFrame(animLoop);
+  } else {
+    animId = null;
+  }
+}
+
+// ── Draw ───────────────────────────────────────────────────────────────
+function draw() {
+  const W = cvs.width  / DPR;
+  const H = cvs.height / DPR;
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = '#e8e8e4';
+  ctx.lineWidth   = 1;
+  for (let v = 0; v <= 1; v += 0.25) {
+    const { px } = toPixel({x:v, y:0});
+    const { py } = toPixel({x:0, y:v});
+    ctx.beginPath(); ctx.moveTo(px, PAD); ctx.lineTo(px, H-PAD); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PAD, py); ctx.lineTo(W-PAD, py); ctx.stroke();
+  }
+
+  // ── Connector lines (animated) ────────────────────────────────────
+  if (query && kNeigh.length) {
+    const { px:qx, py:qy } = toPixel(query);
+    const count = Math.ceil(kNeigh.length * lineProgress);
+    for (let i = 0; i < count; i++) {
+      const pt = data[kNeigh[i].i];
+      const { px:tx, py:ty } = toPixel(pt);
+      const alpha = (animPhase === 'done') ? 0.35 : (0.35 + 0.25 * (1-lineProgress));
+      ctx.strokeStyle = `rgba(139,92,246,${alpha})`;
+      ctx.lineWidth   = 1.5;
+      ctx.setLineDash([4,4]);
+      ctx.beginPath();
+      ctx.moveTo(qx, qy);
+
+      if (i < count-1 || lineProgress >= 1) {
+        ctx.lineTo(tx, ty);
+      } else {
+        const frac = (lineProgress * kNeigh.length) % 1;
+        ctx.lineTo(qx + (tx-qx)*frac, qy + (ty-qy)*frac);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  // ── k-NN radius circle (animated) ────────────────────────────────
+  if (query && kNeigh.length && (animPhase === 'circle' || animPhase === 'done')) {
+    const { px:qx, py:qy } = toPixel(query);
+    const farthest = data[kNeigh[kNeigh.length-1].i];
+    const { px:fx, py:fy } = toPixel(farthest);
+    const radius = Math.hypot(qx-fx, qy-fy) * (animPhase === 'done' ? 1 : animProgress);
+
+    ctx.beginPath();
+    ctx.arc(qx, qy, radius, 0, 2*Math.PI);
+    ctx.fillStyle   = 'rgba(139,92,246,.05)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(139,92,246,.4)';
+    ctx.lineWidth   = 1.5;
+    ctx.setLineDash([5,4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // ── Training points ───────────────────────────────────────────────
+  for (let i = 0; i < data.length; i++) {
+    const { px, py } = toPixel(data[i]);
+    const cls = data[i].label;
+    const isNeighbour  = kNeigh.some(n => n.i === i);
+
+    const r = isNeighbour ? 7 : 5;
+
+    // outer ring for neighbours
+    if (isNeighbour) {
+      ctx.beginPath();
+      ctx.arc(px, py, r+3, 0, 2*Math.PI);
+      ctx.fillStyle = ALPHA_BG[cls];
+      ctx.fill();
+      ctx.strokeStyle = COLORS[cls];
+      ctx.lineWidth   = 2;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(px, py, r, 0, 2*Math.PI);
+    ctx.fillStyle   = COLORS[cls];
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth   = 1.5;
+    ctx.stroke();
+  }
+
+  // ── Query point ────────────────────────────────────────────────────
+  if (query) {
+    const { px, py } = toPixel(query);
+    // Glow
+    const grd = ctx.createRadialGradient(px,py,2,px,py,14);
+    grd.addColorStop(0,'rgba(139,92,246,.3)');
+    grd.addColorStop(1,'rgba(139,92,246,0)');
+    ctx.beginPath(); ctx.arc(px,py,14,0,2*Math.PI);
+    ctx.fillStyle = grd; ctx.fill();
+
+    // Triangle
+    ctx.beginPath();
+    ctx.moveTo(px, py-9);
+    ctx.lineTo(px+8, py+7);
+    ctx.lineTo(px-8, py+7);
+    ctx.closePath();
+    ctx.fillStyle   = QUERY_C;
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth   = 2;
+    ctx.stroke();
+
+    // Label "x*"
+    ctx.fillStyle = QUERY_C;
+    ctx.font      = 'bold 11px system-ui';
+    ctx.fillText('x*', px+11, py+2);
+  }
+
+  // ── Axis labels ───────────────────────────────────────────────────
+  ctx.fillStyle  = '#8a8a84';
+  ctx.font       = '10px system-ui';
+  ctx.textAlign  = 'center';
+  ctx.fillText('Đặc trưng 1 →', W/2, H-4);
+  ctx.save();
+  ctx.translate(10, H/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText('Đặc trưng 2 →', 0, 0);
+  ctx.restore();
+  ctx.textAlign = 'left';
+}
+
+// ── Update UI panels ──────────────────────────────────────────────────
+function setStep(active) {
+  for (let i=1; i<=6; i++) {
+    const el = document.getElementById('s'+i);
+    el.classList.toggle('active', i <= active);
+  }
+}
+
+function updateResult() {
+  if (!query || !kNeigh.length) return;
+
+  const votes = [0,0,0];
+  kNeigh.forEach(n => votes[data[n.i].label]++);
+  const pred = votes.indexOf(Math.max(...votes));
+
+  // Result box
+  document.getElementById('result-box').style.display='flex';
+  document.getElementById('result-placeholder').style.display='none';
+
+  const predEl = document.getElementById('predLabel');
+  predEl.textContent = 'Nhãn ' + LABELS[pred];
+  predEl.style.color = COLORS[pred];
+
+  // Bars
+  const barsEl = document.getElementById('votesBars');
+  barsEl.innerHTML = '';
+  LABELS.forEach((lbl,i) => {
+    const pct = Math.round(votes[i]/kVal*100);
+    barsEl.innerHTML += `
+      <div class="bar-item">
+        <span style="color:var(--ink-2)">Nhãn ${lbl}</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%;background:${COLORS[i]}"></div>
+        </div>
+        <span class="bar-pct">${votes[i]}/${kVal}</span>
+      </div>`;
+  });
+
+  // Distance table
+  const tbody = document.getElementById('distBody');
+  tbody.innerHTML = '';
+  kNeigh.forEach((n,idx) => {
+    const cls = data[n.i].label;
+    const row = document.createElement('tr');
+    if (cls === pred) row.className = 'highlight-row';
+    row.innerHTML = `
+      <td>${idx+1}</td>
+      <td><div class="dot-cell"><div class="mini-dot" style="background:${COLORS[cls]}"></div>Nhãn ${LABELS[cls]}</div></td>
+      <td>${n.d.toFixed(4)}</td>`;
+    tbody.appendChild(row);
+  });
+
+  // Status explanation
+  const winVotes = votes[pred];
+  const pct      = Math.round(winVotes/kVal*100);
+  document.getElementById('status').innerHTML =
+    `📊 Trong <strong>${kVal}</strong> hàng xóm gần nhất có <strong>${winVotes}</strong> điểm thuộc
+     <strong style="color:${COLORS[pred]}">Nhãn ${LABELS[pred]}</strong>
+     (${pct}%), nên x* được phân loại là
+     <strong style="color:${COLORS[pred]}">Nhãn ${LABELS[pred]}</strong>.
+     ${pct === 100 ? '✅ Quyết định rõ ràng!' : pct >= 60 ? '↗ Đa số rõ.' : '⚠ Ranh giới mờ — thử thay đổi k.'}`;
+
+  setStep(6);
+}
+
+// ── Handle click/query ─────────────────────────────────────────────────
+function handleQuery(px, py) {
+  if (demoRunning) return;
+  query  = toNorm(px, py);
+  query.x = clamp(query.x, 0.01, 0.99);
+  query.y = clamp(query.y, 0.01, 0.99);
+  kNeigh = runKNN(query, kVal);
+  document.getElementById('btnReset').disabled = false;
+  setStep(3);
+  startAnim();
+  // Show result after anim
+  setTimeout(updateResult, 900);
+}
+
+cvs.addEventListener('click', e => {
+  const rect = cvs.getBoundingClientRect();
+  handleQuery(e.clientX - rect.left, e.clientY - rect.top);
+});
+
+// ── Tooltip on hover ──────────────────────────────────────────────────
+const tt = document.getElementById('tooltip');
+cvs.addEventListener('mousemove', e => {
+  if (demoRunning) return;
+  const rect    = cvs.getBoundingClientRect();
+  const mx      = e.clientX - rect.left;
+  const my      = e.clientY - rect.top;
+  const norm    = toNorm(mx, my);
+  // find nearest training point within 12px
+  let hit = null, minD = Infinity;
+  data.forEach((d,i) => {
+    const { px, py } = toPixel(d);
+    const pxDist = Math.hypot(px - mx, py - my);
+    if (pxDist < 12 && pxDist < minD) { minD = pxDist; hit = i; }
+  });
+  if (hit !== null) {
+    const d = data[hit];
+    tt.style.opacity = '1';
+    tt.style.left    = (e.clientX + 14) + 'px';
+    tt.style.top     = (e.clientY - 10) + 'px';
+    const isN = kNeigh.some(n => n.i === hit);
+    const distStr = query ? ` · d=${dist(query,d).toFixed(3)}` : '';
+    tt.textContent = `Nhãn ${LABELS[d.label]}${isN?' ★ Hàng xóm':''}${distStr}`;
+  } else {
+    tt.style.opacity = '0';
+  }
+});
+cvs.addEventListener('mouseleave', () => { tt.style.opacity = '0'; });
+
+// ── Controls ──────────────────────────────────────────────────────────
+const kSlider = document.getElementById('kSlider');
+const kValEl  = document.getElementById('kVal');
+
+kSlider.addEventListener('input', () => {
+  kVal = +kSlider.value;
+  kValEl.textContent = kVal;
+  document.getElementById('kInStep').textContent = `k=${kVal}`;
+  if (query) {
+    kNeigh = runKNN(query, kVal);
+    draw();
+    updateResult();
+  }
+});
+
+document.getElementById('btnRegen').addEventListener('click', () => {
+  if (demoRunning) return;
+  generateData();
+  query  = null;
+  kNeigh = [];
+  document.getElementById('btnReset').disabled = true;
+  document.getElementById('result-box').style.display='none';
+  document.getElementById('result-placeholder').style.display='block';
+  document.getElementById('status').innerHTML =
+    '💡 <strong>Nhấp vào biểu đồ</strong> để chọn một điểm cần phân loại.';
+  setStep(1);
+  draw();
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  query  = null;
+  kNeigh = [];
+  if (animId) cancelAnimationFrame(animId);
+  animPhase = 'idle';
+  document.getElementById('btnReset').disabled = true;
+  document.getElementById('result-box').style.display='none';
+  document.getElementById('result-placeholder').style.display='block';
+  document.getElementById('status').innerHTML =
+    '💡 <strong>Nhấp vào biểu đồ</strong> để chọn một điểm cần phân loại.';
+  setStep(1);
+  draw();
+});
+
+// ── Demo tự động ─────────────────────────────────────────────────────
+const demoPoints = [
+  {x:0.5, y:0.5}, {x:0.15, y:0.6}, {x:0.85, y:0.6},
+  {x:0.45, y:0.12}, {x:0.62, y:0.88}
+];
+let demoIdx = 0;
+
+document.getElementById('btnDemo').addEventListener('click', () => {
+  if (demoRunning) {
+    demoRunning = false;
+    document.getElementById('btnDemo').textContent = '▶ Demo tự động';
+    document.getElementById('btnDemo').className = 'btn btn-success';
+    return;
+  }
+  demoRunning = true;
+  demoIdx = 0;
+  document.getElementById('btnDemo').textContent = '⏹ Dừng demo';
+  document.getElementById('btnDemo').className = 'btn btn-ghost';
+  runDemo();
+});
+
+function runDemo() {
+  if (!demoRunning) return;
+  const pt = demoPoints[demoIdx % demoPoints.length];
+  query  = pt;
+  kNeigh = runKNN(query, kVal);
+  document.getElementById('btnReset').disabled = false;
+  setStep(3);
+  startAnim();
+  setTimeout(() => {
+    updateResult();
+    if (demoRunning) {
+      demoIdx++;
+      setTimeout(() => {
+        if (demoRunning) runDemo();
+      }, 2800);
+    }
+  }, 900);
+}
+
+// ── Resize observer ───────────────────────────────────────────────────
+let resizeTimeout;
+new ResizeObserver(() => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(() => {
+    ctx.setTransform(1,0,0,1,0,0);
+    resizeCanvas();
+    draw();
+  }, 60);
+}).observe(cvs.parentElement);
+
+// ── Init ───────────────────────────────────────────────────────────────
+resizeCanvas();
+generateData();
+setStep(1);
+draw();
+</script>
+</body>
+</html>

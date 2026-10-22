@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# direnv / nix
+.direnv/
+result
+result-*
+
+# Temp
+.fr-*/
+
+# Buoi5 data and generated artifacts
+Buoi5/IMDB Dataset.csv
+Buoi5/imdb_word2vec_output/
+
+# OS / editor
+.DS_Store
+*.swp
