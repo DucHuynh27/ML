@@ -19,6 +19,37 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import streamlit as st
 
+# ---------- palette shadcn/Vercel (khớp deck slide) ----------
+ACCENT = "#0070F3"
+INK = "#09090B"
+MUTED = "#71717A"
+RED = "#DC2626"
+GREEN = "#059669"
+GRID = "#F0F0F2"
+
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Inter", "Arial", "DejaVu Sans"],
+    "font.size": 9,
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
+    "axes.edgecolor": "#E4E4E7",
+    "axes.labelcolor": MUTED,
+    "axes.titlecolor": INK,
+    "axes.titlesize": 10.5,
+    "axes.titleweight": "bold",
+    "xtick.color": MUTED,
+    "ytick.color": MUTED,
+    "text.color": INK,
+    "axes.grid": True,
+    "axes.axisbelow": True,
+    "grid.color": GRID,
+    "grid.linewidth": 0.8,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.spines.left": False,
+})
+
 BASE = Path(__file__).resolve().parent
 CLEAN = BASE / "hotel_clean.csv"
 MODEL = BASE / "best_model.pkl"
@@ -81,6 +112,16 @@ def add_engineered_features(df):
 
 # ============================ LOAD ============================
 st.set_page_config(page_title="Phân tích & Dự báo Huỷ Đặt phòng", page_icon="🏨", layout="wide")
+
+# đồng bộ typography với deck slide (Inter, fallback Arial)
+st.markdown("""
+<style>
+  html, body, [class*="css"], .stApp { font-family: 'Inter', 'Arial', sans-serif; }
+  h1, h2, h3, .stSubheader { font-family: 'Inter', 'Arial', sans-serif !important;
+                             letter-spacing: -0.02em; }
+  h1 { font-weight: 700; }
+</style>
+""", unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -160,14 +201,14 @@ with tab1:
         st.subheader("Tỷ lệ huỷ theo hình thức cọc")
         d = view.groupby("deposit_type")["is_canceled"].mean().sort_values()
         fig, ax = plt.subplots(figsize=(6, 3.5))
-        ax.barh(d.index, d.values * 100, color="#C44E52")
+        ax.barh(d.index, d.values * 100, color=RED)
         ax.set_xlabel("Tỷ lệ huỷ (%)")
         st.pyplot(fig); plt.close(fig)
     with col2:
         st.subheader("Tỷ lệ huỷ theo phân khúc")
         d = view.groupby("market_segment")["is_canceled"].mean().sort_values()
         fig, ax = plt.subplots(figsize=(6, 3.5))
-        ax.barh(d.index, d.values * 100, color="#4C72B0")
+        ax.barh(d.index, d.values * 100, color=ACCENT)
         ax.set_xlabel("Tỷ lệ huỷ (%)")
         st.pyplot(fig); plt.close(fig)
 
@@ -175,7 +216,7 @@ with tab1:
     order = ["0-7 ngày", "8-30 ngày", "31-90 ngày", "91-180 ngày", ">180 ngày"]
     d = view.groupby("lead_time_group")["is_canceled"].mean().reindex(order)
     fig, ax = plt.subplots(figsize=(9, 3))
-    ax.bar(d.index, d.values * 100, color="#DD8452")
+    ax.bar(d.index, d.values * 100, color=ACCENT)
     ax.set_ylabel("Tỷ lệ huỷ (%)")
     st.pyplot(fig); plt.close(fig)
 

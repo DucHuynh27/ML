@@ -184,9 +184,12 @@ Script đọc `hotel_clean.csv` + `model_metrics.csv` + `roc_data.json`; confusi
 
 ## Làm mới ảnh GUI
 
+`app.py` dùng cùng palette shadcn/Vercel (accent `#0070F3`, huỷ `#DC2626`, lưới `#F0F0F2`,
+font Inter/Arial) + `.streamlit/config.toml` để widget ăn màu accent.
+
 ```bash
 # 1) chạy app
-cd .. && streamlit run app.py --server.port 8511 &
-# 2) chụp lại 2 ảnh (tab KPI & tab Dự báo)
-cd slides && CHROME_PATH=$(command -v brave) pnpm screenshot:gui
+cd .. && ../.venv/bin/streamlit run app.py --server.port 8501 &
+# 2) chụp lại 3 ảnh: gui_dashboard · gui_full · gui_predict
+cd slides && GUI_URL=http://localhost:8501 CHROME_PATH=$(command -v brave) pnpm screenshot:gui
 ```
