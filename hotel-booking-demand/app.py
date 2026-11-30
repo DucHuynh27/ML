@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import streamlit as st
 
-# ---------- palette shadcn/Vercel (khớp deck slide) ----------
+# ---------- palette shadcn/Vercel ----------
 ACCENT = "#0070F3"
 INK = "#09090B"
 MUTED = "#71717A"
@@ -114,7 +114,7 @@ def add_engineered_features(df):
 # ============================ LOAD ============================
 st.set_page_config(page_title="Phân tích & Dự báo Huỷ Đặt phòng", page_icon="🏨", layout="wide")
 
-# đồng bộ typography với deck slide (Inter, fallback Arial)
+# Inter, fallback Arial
 st.markdown("""
 <style>
   html, body, [class*="css"], .stApp { font-family: 'Inter', 'Arial', sans-serif; }

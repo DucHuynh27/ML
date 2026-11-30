@@ -75,10 +75,6 @@ layout: default
   <p>Đây không phải một “bài tập machine learning”. Đây là hành trình <strong>dữ liệu → thông tin → hiểu biết → quyết định</strong> của một doanh nghiệp khách sạn. Mô hình chỉ là công cụ.</p>
 </div>
 
-<div class="small mt-4" style="text-align:center">
-  Trình bày: 3 thành viên · slide 1–6 (Dữ liệu &amp; Thông tin) · slide 7–15 (Hiểu biết) · slide 16–21 + demo GUI (Chiến lược)
-</div>
-
 <!--
 Nhóm em đi theo 4 bước: dữ liệu, thông tin, hiểu biết, chiến lược. Điểm nhấn: mô hình không phải đích đến.
 -->
@@ -144,7 +140,7 @@ layout: default
 <h3>Khung phân tích</h3>
 
 - **Biến mục tiêu:** `is_canceled` — 1 là huỷ, 0 là giữ phòng
-- **Đơn vị phân tích:** một *lượt đặt phòng*
+- **Đơn vị phân tích:** một _lượt đặt phòng_
 - **Góc nhìn:** nhà quản lý doanh thu (revenue manager)
 
 </div>
@@ -283,7 +279,7 @@ layout: default
 
 - **Tỷ lệ huỷ 37%** — biến mục tiêu mất cân bằng vừa phải, không phải bài toán quá lệch.
 - **`lead_time` lệch phải mạnh** — nhiều khách đặt sát ngày, một nhóm nhỏ đặt trước rất lâu.
-- **`adr` (giá/đêm)** tập trung khoảng 70–150 EUR, có vài giá trị ngoại lai rất cao.
+- **`adr` (giá/đêm)** tập trung khoảng 70-150 EUR, có vài giá trị ngoại lai rất cao.
 - **`total_of_special_requests`** phần lớn bằng 0 — nhiều khách không nêu yêu cầu.
 
 <div class="card mt-4">
@@ -625,10 +621,11 @@ class: navy
     Đặt trước <strong>&gt; 60 ngày</strong> mà chưa cọc → yêu cầu cọc <strong>20–30%</strong>. Trên <strong>120 ngày</strong> → cọc 50% hoặc thẻ đảm bảo.
   </StrategyCard>
 
-  <StrategyCard v-click icon="📈" title="Overbooking thông minh" tag="Capacity"
+<StrategyCard v-click icon="📈" title="Overbooking thông minh" tag="Capacity"
     proof="Dùng xác suất huỷ từ mô hình để tính hệ số an toàn">
-    Áp hệ số overbooking <strong>5–10%</strong> vào mùa cao điểm — vừa không bán thiếu phòng, vừa không bỏ phí phòng trống do huỷ.
-  </StrategyCard>
+Áp hệ số overbooking <strong>5–10%</strong> vào mùa cao điểm — vừa không bán thiếu phòng, vừa không bỏ phí phòng trống do huỷ.
+</StrategyCard>
+
 </div>
 
 <div class="grid-2 mt-2" style="gap:1rem">
@@ -637,10 +634,11 @@ class: navy
     Ưu đãi cho khách đặt <strong>trực tiếp (Direct)</strong> vì giữ phòng tốt hơn Online TA/Groups. <strong>Khuyến khích khách nhập yêu cầu đặc biệt</strong> — nhóm này huỷ ít hơn rõ rệt.
   </StrategyCard>
 
-  <StrategyCard v-click icon="🔔" title="Cảnh báo sớm" tag="Retention"
+<StrategyCard v-click icon="🔔" title="Cảnh báo sớm" tag="Retention"
     proof="Chạy mô hình lên danh sách đơn sắp check-in">
-    Rà soát trước <strong>T-14 và T-7 ngày</strong>; đơn rủi ro cao → CSKH <strong>gọi xác nhận</strong> và chào ưu đãi giữ phòng.
-  </StrategyCard>
+Rà soát trước <strong>T-14 và T-7 ngày</strong>; đơn rủi ro cao → CSKH <strong>gọi xác nhận</strong> và chào ưu đãi giữ phòng.
+</StrategyCard>
+
 </div>
 
 <!--
@@ -716,18 +714,12 @@ class: navy
   <div class="card"><h4>4 · Chiến lược</h4><p>Tóm tắt 4 đề xuất hành động</p></div>
 </div>
 
-<p class="small mt-2">Ứng dụng web chạy được cho cả bộ phận — <strong>không phải notebook</strong>.</p>
-
 </div>
 <div>
 
 <div class="chart-card" style="padding:6px">
   <img src="/charts/gui_dashboard.png" alt="Giao diện Streamlit" />
   <div class="cap">Tab KPI &amp; EDA — dashboard Streamlit</div>
-</div>
-
-<div class="small mt-2 muted" style="text-align:center">
-  <span class="mono" style="color:var(--accent)">streamlit run app.py</span> → localhost:8501
 </div>
 
 </div>
@@ -803,16 +795,11 @@ layout: default
 class: navy
 ---
 
-## Tự kéo thử: đổi cọc, đổi số ngày, xem rủi ro
+## Khác hình thức cọc, đổi số ngày, rủi ro thay đổi liên tục
 
 <p class="small">Kéo thanh trượt, đổi hình thức cọc — xác suất tính bằng chính mô hình RandomForest đã huấn luyện.</p>
 
 <RiskSimulator class="mt-2" />
-
-<p class="small mt-4">
-  Slidev mạnh ở đây: mỗi slide là một ứng dụng web (<strong>Vue</strong>) — nhúng được component tương tác, biểu đồ động,
-  hoặc iframe (ví dụ nhúng thẳng app Streamlit). Khác hẳn PowerPoint: người xem <strong>tự thử what-if</strong> ngay trên slide.
-</p>
 
 <!--
 Phần gây ấn tượng mạnh: mời thầy/cô kéo thanh "Số ngày đặt trước" từ 30 → 360 và xem xác suất leo từ ~25% lên ~60%.
@@ -846,11 +833,7 @@ class: navy
 <div class="closing">
   <div>
     <div class="takeaway">Huỷ phòng <strong>dự báo được</strong> — và <strong>chặn được</strong>, nếu can thiệp đúng nhóm rủi ro.</div>
-    <div class="thanks">Cảm ơn thầy/cô và các bạn · Q&amp;A</div>
-  </div>
-  <div class="qr">
-    <img src="/qr-repo.png" alt="QR mã nguồn" />
-    <div class="qr-cap"><span class="mono">github.com/DucHuynh27/ML</span><br/>mã nguồn · notebook · app</div>
+    <div class="thanks">Cảm ơn thầy và các bạn · Q&amp;A</div>
   </div>
 </div>
 
@@ -917,6 +900,3 @@ layout: default
 <!--
 Phụ lục B: 5 câu thầy dễ hỏi + trả lời gợi ý. Ai trong nhóm cũng cần nắm.
 -->
-
-
-

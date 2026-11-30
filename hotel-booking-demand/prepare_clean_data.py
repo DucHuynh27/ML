@@ -1,15 +1,3 @@
-"""
-Phần 3 — Làm sạch dữ liệu. BẢN CHUẨN DÙNG CHUNG.
-
-MÔ HÌNH BÀN GIAO: MỘT NGƯỜI XUẤT hotel_clean.csv, NHỮNG NGƯỜI KHÁC ĐỌC LẠI.
-  - Bước 1: export_clean_data() -> sinh ra hotel_clean.csv (để bàn giao).
-  - Bước 2: load_clean_data() -> chỉ ĐỌC file đã bàn giao (KHÔNG làm sạch lại).
-
-Quy tắc làm sạch (đã chốt):
-  - GIỮ trùng lặp (DROP_DUPLICATES = False) -> ~119.208 dòng, tỷ lệ hủy ~37,08%.
-  - adr trong [0, 1000]; bỏ đơn 0 khách; bỏ reservation_status*.
-"""
-
 import os
 from pathlib import Path
 
@@ -17,16 +5,14 @@ import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
-# Đổi qua biến môi trường nếu file nằm chỗ khác (không hardcode đường dẫn từng máy)
 CLEAN_PATH = Path(os.environ.get("HOTEL_CLEAN", PROJECT_DIR / "hotel_clean.csv"))
 RAW_PATH = Path(os.environ.get("HOTEL_RAW", PROJECT_DIR / "dataset" / "hotel_bookings.csv"))
 
 LEAKAGE_COLUMNS = ["reservation_status", "reservation_status_date"]
 
-DROP_DUPLICATES = False  # đã chốt: GIỮ trùng lặp
+DROP_DUPLICATES = False
 ADR_MAX = 1000
 
-# "Dấu vân tay" của bản chuẩn — dùng để phát hiện file bị lệch
 SAFE_SHAPE = (119208, 30)
 SAFE_CANCEL_RATE = 0.3708
 
@@ -42,7 +28,7 @@ def clean_hotel_bookings(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     df["agent"] = pd.to_numeric(df["agent"], errors="coerce").fillna(0).astype(int)
     df["company"] = pd.to_numeric(df["company"], errors="coerce").fillna(0).astype(int)
 
-    # 2) Trùng lặp (đã chốt GIỮ)
+    # 2) Trùng lặp
     if DROP_DUPLICATES:
         before = len(df)
         df = df.drop_duplicates()
