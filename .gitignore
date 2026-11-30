@@ -1,4 +1,4 @@
-# Python
+# ================= Python =================
 __pycache__/
 *.py[cod]
 .venv/
@@ -14,10 +14,32 @@ result-*
 # Temp
 .fr-*/
 
-# Buoi5 data and generated artifacts
-Buoi5/IMDB Dataset.csv
-Buoi5/imdb_word2vec_output/
-
 # OS / editor
 .DS_Store
 *.swp
+.idea/
+
+# ================= Dữ liệu & model lớn (không commit) =================
+# IMDB
+imdb/IMDB Dataset.csv
+imdb/IMDB Dataset.csv.zip
+imdb/imdb_word2vec_output/
+
+# Shakespeare
+shakespeare/shakespeare_skipgram_output/
+
+# Buoi5 (giữ lại rule cũ)
+Buoi5/IMDB Dataset.csv
+Buoi5/imdb_word2vec_output/
+
+# ============ hotel-booking-demand: file SINH RA khi chạy ============
+# (chạy notebook sẽ tạo lại; không commit để repo gọn)
+hotel-booking-demand/hotel_clean.csv
+hotel-booking-demand/best_model.pkl
+hotel-booking-demand/roc_data.json
+hotel-booking-demand/model_metrics.csv
+hotel-booking-demand/feature_importance.csv
+hotel-booking-demand/feature_importance_encoded.csv
+hotel-booking-demand/all_models_feature_importance.csv
+hotel-booking-demand/confusion_matrices.csv
+hotel-booking-demand/model_artifacts/

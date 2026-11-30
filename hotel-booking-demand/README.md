@@ -1,0 +1,49 @@
+# Hotel Booking — Phân tích & Dự báo Huỷ đặt phòng
+
+## Yêu cầu
+- Python 3.11+
+- (Tuỳ chọn) Nix: `nix develop` để tạo sẵn môi trường ảo `.venv`
+
+## Cài đặt (khuyên dùng venv)
+```bash
+cd hotel-booking-demand
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Chạy notebook (Phần 1–9)
+```bash
+jupyter lab
+# hoặc: python -m ipykernel install --user --name hotel-ml --display-name "Python (hotel-ml)"
+```
+Mở `Hotel_Booking_Analysis.ipynb` → chọn kernel `hotel-ml` → **Run All**.
+
+> Notebook tự phát hiện môi trường: chạy **local** dùng thư mục dự án; chạy trên **Colab** thì mount Drive.
+
+## Chạy GUI (Streamlit)
+```bash
+streamlit run app.py
+```
+Mở `http://localhost:8501`.
+
+## Dữ liệu & kết quả
+- `dataset/hotel_bookings.csv` — dữ liệu thô.
+- `hotel_clean.csv` — dữ liệu sạch chuẩn (119.208 dòng, tỷ lệ huỷ ~37,08%).
+- `best_model.pkl`, `model_metrics.csv`, `feature_importance.csv`, `roc_data.json`, `model_artifacts/` — kết quả sinh ra khi chạy notebook.
+
+## Cấu trúc
+```
+hotel-booking-demand/
+├─ Hotel_Booking_Analysis.ipynb   # notebook gộp Phần 1–9
+├─ app.py                              # GUI Streamlit (Phần 8)
+├─ prepare_clean_data.py               # quy tắc làm sạch chuẩn
+├─ requirements.txt
+├─ README.md
+├─ dataset/hotel_bookings.csv
+└─ hotel_clean.csv (sinh ra khi chạy)
+```
+
+## Lưu ý
+- Cần chạy notebook **ít nhất 1 lần** trước khi mở GUI (để có `best_model.pkl`).
+- `hotel_clean.csv` là **một bản chuẩn duy nhất** (119.208 dòng) — dùng chung cho cả nhóm.
