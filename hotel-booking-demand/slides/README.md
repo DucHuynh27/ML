@@ -64,7 +64,6 @@ slides/
 │  └─ RiskSimulator.vue       # ⭐ slide 22 — kéo trượt, ra xác suất huỷ
 ├─ setup/shortcuts.ts         # phím tắt: p = presenter, d = bút vẽ
 ├─ public/charts/             # biểu đồ xuất từ notebook + ảnh GUI
-├─ public/qr-repo.png         # QR mã nguồn cho slide kết luận (segno, offline)
 ├─ export/                    # ⭐ file đi nộp: PDF + PPTX (sinh bởi pnpm export:*)
 └─ scripts/
    ├─ screenshot-gui.mjs      # chụp ảnh app Streamlit (cần app đang chạy)
@@ -82,10 +81,7 @@ slides/
 | **Token màu** (`style.css`): nền `#FFFFFF` · card `#FAFAFA` · viền `#E4E4E7` · chữ `#09090B` · muted `#71717A` · accent `#0070F3` · ok `#059669` · bad `#DC2626` | Toàn deck; màu chỉ dùng theo nghĩa (huỷ / giữ phòng / thông tin) |
 | **Font**: Inter (mọi cấp) · JetBrains Mono (số liệu, nhãn, code) | Khai báo trong frontmatter `fonts:` của `slides.md` |
 | **Hình khối**: radius 8px · viền 2px · shadow `0 1px 3px rgba(0,0,0,.05)` | Card, bảng, figure plate |
-| **Closing**: 1 takeaway + Q&A + liên hệ có QR | Slide 23 — QR trỏ `github.com/DucHuynh27/ML` |
-
-> QR sinh offline bằng `segno` (không cần mạng, không gọi API):
-> `python -c "import segno; segno.make('https://github.com/DucHuynh27/ML').save('public/qr-repo.png', scale=10, border=1, dark='#09090b', light='#ffffff')"`
+| **Closing**: 1 takeaway + lời cảm ơn | Slide 23 |
 
 ## Nội dung 25 slide
 
@@ -107,7 +103,7 @@ slides/
 
 > Deck có **25 slide**, và PDF/PPTX cũng đúng 25 trang — slide 21 **không bao giờ trắng**
 > (không có app thì nó tự hiện ảnh chụp giao diện, xem mục bên dưới).
-> Lời thoại từng slide nằm trong `<!-- notes -->` của `slides.md` (bản đầy đủ ở `../KICH_BAN_THUYET_TRINH.md`).
+> Lời thoại từng slide nằm trong `<!-- notes -->` của `slides.md`.
 
 ## Tương tác & hiệu ứng (Slidev mạnh ở đây)
 
