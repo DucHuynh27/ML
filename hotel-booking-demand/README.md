@@ -1,5 +1,19 @@
 # Hotel Booking — Phân tích & Dự báo Huỷ đặt phòng
 
+## Chạy nhanh (đã có `.venv` ở gốc repo `ML/`)
+```bash
+cd hotel-booking-demand
+
+# 1) GUI Streamlit  → http://localhost:8501
+../.venv/bin/streamlit run app.py --server.port 8501
+
+# 2) Slide Slidev   → http://localhost:3030
+cd slides && pnpm install
+pnpm slides
+```
+> Lần đầu chưa có `best_model.pkl` thì phải chạy notebook trước (mục dưới).
+> File đi nộp (PDF/PPTX) nằm ở `slides/export/`, sinh bằng `pnpm export:pdf` / `pnpm export:pptx`.
+
 ## Yêu cầu
 - Python 3.11+
 - (Tuỳ chọn) Nix: `nix develop` để tạo sẵn môi trường ảo `.venv`
@@ -23,9 +37,9 @@ Mở `Hotel_Booking_Analysis.ipynb` → chọn kernel `hotel-ml` → **Run All**
 
 ## Chạy GUI (Streamlit)
 ```bash
-streamlit run app.py
+../.venv/bin/streamlit run app.py --server.port 8501   # hoặc: streamlit run app.py
 ```
-Mở `http://localhost:8501`.
+Mở `http://localhost:8501`. Cần `best_model.pkl` (chạy notebook ít nhất 1 lần).
 
 ## Dữ liệu & kết quả
 - `dataset/hotel_bookings.csv` — dữ liệu thô.

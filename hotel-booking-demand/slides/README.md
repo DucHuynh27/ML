@@ -41,9 +41,13 @@ Toàn bộ file xuất nằm trong `export/` (đã `.gitignore`) — đây là c
 Nếu Chromium của Playwright không chạy được (thiếu thư viện hệ thống), trỏ sang trình duyệt có sẵn:
 
 ```bash
-pnpm exec slidev export --executable-path "$(command -v brave || command -v google-chrome)" \
-  --timeout 90000 --wait 1200
+EXE="$(command -v brave || command -v google-chrome)"
+pnpm exec slidev export --with-toc --output export/Hotel_Booking_Analysis_Slides \
+  --executable-path "$EXE" --timeout 120000 --wait 2400
 ```
+
+> Trên máy soạn deck này dùng: `--executable-path /nix/store/adc650hxq7kvclhrm5fqiivyfqmbhjs4-brave-1.100.59/bin/brave`
+> và `--wait 2400` để font Inter/JetBrains Mono kịp tải trước khi chụp.
 
 ## Cấu trúc
 
