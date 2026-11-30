@@ -48,12 +48,6 @@ hotel-booking-demand/model_artifacts/
 hotel-booking-demand/slides/node_modules/
 hotel-booking-demand/slides/dist/
 hotel-booking-demand/slides/.slidev/
-hotel-booking-demand/slides/slides-export*
 hotel-booking-demand/slides/*.local.md
-
-# bản thử giao diện (chỉ dùng cục bộ để so sánh)
-hotel-booking-demand/slides/design-*/
-
 # file xuất (sinh lại bằng pnpm export:*)
-hotel-booking-demand/slides/*.pdf
-hotel-booking-demand/slides/*.pptx
+hotel-booking-demand/slides/export/

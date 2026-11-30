@@ -4,7 +4,7 @@ Bộ slide cho đề tài **Phân tích & Dự báo Huỷ đặt phòng Khách s
 Nội dung bám đúng mạch thầy yêu cầu: **dữ liệu → thông tin → hiểu biết → chiến lược → GUI**.
 
 Giao diện: **shadcn-ui / Vercel aesthetic — Light Mode** (nền trắng, viền 2px, mono label,
-radius 8px). Toàn bộ design token nằm trong `../../PPTX/README.md` (kèm bảng Dark Mode).
+radius 8px). Bộ design token đầy đủ (kèm bảng Dark Mode): `~/Documents/PPTX/README.md`.
 
 ## Cài đặt
 
@@ -25,13 +25,15 @@ Phím tắt: `→/Space` chuyển slide · `o` xem tổng quan · `p` presenter 
 ## Xuất file
 
 ```bash
-pnpm export:pdf         # slides-export.pdf  (mặc định, nét nhất)
-pnpm export:pptx        # .pptx dạng ảnh, GIỮ speaker notes, đúng 25 slide
+pnpm export:pdf         # → export/Hotel_Booking_Analysis_Slides.pdf  (nét nhất)
+pnpm export:pptx        # → export/Hotel_Booking_Analysis_Slides.pptx (đúng 25 slide, giữ speaker notes)
 pnpm export:pptx-edit   # .pptx sửa được chữ (một số thành phần thành ảnh)
-pnpm export:png         # mỗi slide 1 file PNG
-pnpm notes              # PDF chỉ chứa lời thoại (speaker notes)
+pnpm export:png         # mỗi slide 1 file PNG → export/png/
+pnpm notes              # PDF chỉ chứa lời thoại → export/…_Notes.pdf
 pnpm build              # build web tĩnh vào dist/ để host online
 ```
+
+Toàn bộ file xuất nằm trong `export/` (đã `.gitignore`) — đây là chỗ lấy file đi nộp.
 
 > Lưu ý: mặc định `slidev export --format pptx` tách **mỗi bước click thành 1 slide** (dễ thành 100+ slide).
 > Hai lệnh trên đã thêm `--with-clicks false` để file PowerPoint đúng bằng số slide của deck.
@@ -59,6 +61,7 @@ slides/
 ├─ setup/shortcuts.ts         # phím tắt: p = presenter, d = bút vẽ
 ├─ public/charts/             # biểu đồ xuất từ notebook + ảnh GUI
 ├─ public/qr-repo.png         # QR mã nguồn cho slide kết luận (segno, offline)
+├─ export/                    # ⭐ file đi nộp: PDF + PPTX (sinh bởi pnpm export:*)
 └─ scripts/
    ├─ screenshot-gui.mjs      # chụp ảnh app Streamlit (cần app đang chạy)
    ├─ build_risk_grid.py      # sinh lại data/risk_grid.js từ best_model.pkl
@@ -142,15 +145,12 @@ Component `components/LiveApp.vue` thử kết nối `http://localhost:8501`:
 Slide 21 dùng `layout: default` + class `live-slide` với `padding: 0`; footer tự ẩn bằng `:has()`.
 Đổi cổng khác thì sửa hằng `url` trong `components/LiveApp.vue`.
 
-## Các bản giao diện đã thử (chỉ để tham khảo, không nằm trong deck chính)
+> Khi **xuất file để nộp**, nên tắt app Streamlit trước: lúc đó slide 21 lấy ảnh chụp
+> `gui_full.png` (đủ số liệu). Nếu app đang chạy, slide 21 nhúng iframe → Streamlit bị thu hẹp
+> nên vài con số KPI bị cắt kiểu `€42,708,…`.
 
-| Thư mục | Phong cách | Cổng dev |
-|---|---|---|
-| `./` (deck chính) | **shadcn/Vercel Light** — bản đã chốt | 3030 |
-| `design-vercel/` | cùng token nhưng **Dark Mode** `#0A0A0A` | 3050 |
-| `design-m3/` | Material You (Material 3), palette sinh từ seed navy | 3040 |
-
-Ba thư mục `design-*` dùng chung `node_modules` (symlink) và đã được `.gitignore` — chỉ là bản thử cục bộ.
+> Hai bản giao diện thử trước đây (Material You, Vercel Dark) đã xoá để thư mục gọn.
+> Bảng token Dark Mode vẫn còn trong `~/Documents/PPTX/README.md` nếu cần dựng lại.
 
 > Mẹo nhỏ: Streamlit 1.67 có popup “Help agents write better apps / Install” — bấm **“Don't show again”** một lần
 > là nó không hiện lại trong lúc demo (và ảnh chụp sẽ sạch hơn).

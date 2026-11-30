@@ -5,11 +5,11 @@
   "scripts": {
     "slides": "slidev --open",
     "build": "slidev build",
-    "export:pdf": "slidev export --with-toc",
-    "export:pptx": "slidev export --format pptx --with-clicks false",
-    "export:pptx-edit": "slidev export --format pptx-editable --with-clicks false",
-    "export:png": "slidev export --format png --output slides-export",
-    "notes": "slidev export-notes",
+    "export:pdf": "slidev export --with-toc --output export/Hotel_Booking_Analysis_Slides",
+    "export:pptx": "slidev export --format pptx --with-clicks false --output export/Hotel_Booking_Analysis_Slides",
+    "export:pptx-edit": "slidev export --format pptx-editable --with-clicks false --output export/Hotel_Booking_Analysis_Slides_edit",
+    "export:png": "slidev export --format png --output export/png/slide",
+    "notes": "slidev export-notes --output export/Hotel_Booking_Analysis_Notes",
     "screenshot:gui": "node scripts/screenshot-gui.mjs",
     "build:risk-grid": "python scripts/build_risk_grid.py"
   },

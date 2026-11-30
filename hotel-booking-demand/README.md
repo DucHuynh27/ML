@@ -38,10 +38,15 @@ hotel-booking-demand/
 ├─ Hotel_Booking_Analysis.ipynb   # notebook gộp Phần 1–9
 ├─ app.py                              # GUI Streamlit (Phần 8)
 ├─ prepare_clean_data.py               # quy tắc làm sạch chuẩn
-├─ requirements.txt
-├─ README.md
-├─ dataset/hotel_bookings.csv
-└─ hotel_clean.csv (sinh ra khi chạy)
+├─ requirements.txt · README.md
+├─ dataset/hotel_bookings.csv          # dữ liệu thô (16.8 MB)
+├─ hotel_clean.csv                     # sinh ra khi chạy notebook (119.208 dòng)
+├─ best_model.pkl · model_metrics.csv · feature_importance.csv · roc_data.json
+├─ model_artifacts/                    # roc_curves.png + confusion_matrices.png (app dùng)
+├─ KICH_BAN_THUYET_TRINH.md            # kịch bản nói từng slide + Q&A
+└─ slides/                             # deck Slidev (xem slides/README.md)
+   ├─ slides.md · style.css · components/ · public/ · scripts/
+   └─ export/                          # ⭐ file đi nộp: PDF + PPTX
 ```
 
 ## Lưu ý
@@ -53,7 +58,7 @@ hotel-booking-demand/
 cd slides
 pnpm install
 pnpm slides        # xem slide (http://localhost:3030)
-pnpm export:pdf    # xuất PDF
-pnpm export:pptx   # xuất PowerPoint (giữ speaker notes)
+pnpm export:pdf    # → slides/export/Hotel_Booking_Analysis_Slides.pdf
+pnpm export:pptx   # → slides/export/Hotel_Booking_Analysis_Slides.pptx
 ```
 Chi tiết xem `slides/README.md`. Kịch bản nói từng slide: `KICH_BAN_THUYET_TRINH.md`.
