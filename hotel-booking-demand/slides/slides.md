@@ -135,7 +135,7 @@ layout: default
   <div class="card" v-click><div class="num">Ai?</div><p>Nhóm khách hàng nào có nguy cơ huỷ cao nhất?</p></div>
   <div class="card" v-click><div class="num">Khi nào?</div><p>Thời điểm nào trong hành trình đặt phòng dễ phát sinh huỷ?</p></div>
   <div class="card" v-click><div class="num">Vì sao?</div><p>Nguyên nhân nào có sức giải thích mạnh nhất?</p></div>
-  <div class="card green" v-click><div class="num">Làm sao?</div><p>Can thiệp gì để giảm huỷ mà không mất khách?</p></div>
+  <div class="card" v-click><div class="num">Làm sao?</div><p>Can thiệp gì để giảm huỷ mà không mất khách?</p></div>
 </div>
 
 <div class="mt-8 grid-2">
@@ -371,7 +371,7 @@ layout: default
 
 <h3>Khách “có nhu cầu” thì ít huỷ hơn</h3>
 
-<div class="grid-2" style="gap:0.8rem;align-items:stretch">
+<div class="grid-2 kpi-pair" style="gap:0.8rem;align-items:stretch">
   <KpiCard v-click value="21,8%" label="Có yêu cầu đặc biệt" hint="ít huỷ hơn" tone="green" />
   <KpiCard v-click value="47,8%" label="Không yêu cầu" hint="huỷ nhiều gấp đôi" tone="wine" />
 </div>
@@ -712,7 +712,7 @@ class: navy
 <div class="grid-2 mt-2" style="gap:0.6rem">
   <div class="card"><h4>1 · KPI &amp; EDA</h4><p>Tổng quan, tỷ lệ huỷ, doanh thu thất thoát</p></div>
   <div class="card"><h4>2 · Mô hình</h4><p>So sánh 5 mô hình, mức quan trọng biến</p></div>
-  <div class="card green"><h4>3 · Dự báo 1 đơn</h4><p>Nhập thông tin → rủi ro + đề xuất</p></div>
+  <div class="card"><h4>3 · Dự báo 1 đơn</h4><p>Nhập thông tin → rủi ro + đề xuất</p></div>
   <div class="card"><h4>4 · Chiến lược</h4><p>Tóm tắt 4 đề xuất hành động</p></div>
 </div>
 

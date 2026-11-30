@@ -396,6 +396,12 @@ tr.best td {
 .small { font-size: 0.76rem; color: var(--muted); }
 .muted { color: var(--muted); }
 .rule { height: 1px; background: var(--border); margin: 1rem 0; }
+/* hai ô KPI nằm cạnh nhau trong 1 cột hẹp — thu gọn để nhãn vừa 1 dòng */
+.kpi-pair .card { padding: 0.62rem 0.72rem; }
+.kpi-pair .card .num { font-size: 1.22rem; }
+.kpi-pair .card h4 { font-size: 0.84rem; letter-spacing: -0.015em; }
+.kpi-pair .card p { font-size: 0.72rem; }
+
 .kpi-list { display: flex; flex-direction: column; gap: 0.38rem; }
 .kpi-list .card { padding: 0.55rem 0.85rem; }
 .kpi-list .card .num { font-size: 1.28rem; }
