@@ -45,7 +45,7 @@ const req = ref(0)
 const idx = computed(() => Math.min(data.leads.length - 1, Math.max(0, Math.round(lead.value / 10))))
 const p = computed(() => data.grid[deposit.value][req.value][idx.value])
 const pct = computed(() => `${(p.value * 100).toFixed(1)}%`)
-const color = computed(() => (p.value >= 0.5 ? '#e0605f' : p.value >= 0.35 ? '#d9a441' : '#4f9c7d'))
+const color = computed(() => (p.value >= 0.5 ? '#DC2626' : p.value >= 0.35 ? '#D97706' : '#059669'))
 const level = computed(() => (p.value >= 0.5 ? 'high' : p.value >= 0.35 ? 'mid' : 'low'))
 const verdict = computed(() =>
   p.value >= 0.5 ? '⚠️ NGUY CƠ HUỶ CAO — cần can thiệp'

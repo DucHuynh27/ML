@@ -25,6 +25,7 @@ INK = "#09090B"
 MUTED = "#71717A"
 RED = "#DC2626"
 GREEN = "#059669"
+AMBER = "#D97706"
 GRID = "#F0F0F2"
 
 plt.rcParams.update({
@@ -127,6 +128,15 @@ st.markdown("""
 @st.cache_data
 def load_df():
     return add_engineered_features(pd.read_csv(CLEAN))
+
+
+def risk_color(p: float, th: float) -> str:
+    """Xanh (thấp) → vàng (cận ngưỡng) → đỏ (từ ngưỡng cảnh báo trở lên)."""
+    if p >= th:
+        return RED
+    if p >= th * 0.7:
+        return AMBER
+    return GREEN
 
 
 @st.cache_resource
@@ -283,7 +293,20 @@ with tab3:
         row = add_engineered_features(raw)
         prob = float(model.predict_proba(row[INPUT])[0, 1])
         st.metric("Xác suất huỷ", f"{prob:.1%}")
-        st.progress(min(max(prob, 0.0), 1.0))
+        bar = risk_color(prob, threshold)
+        st.markdown(
+            f"""
+<div style="margin:.1rem 0 1rem;">
+  <div style="height:10px;border-radius:99px;background:#F4F4F5;overflow:hidden;">
+    <div style="height:100%;width:{min(max(prob,0),1)*100:.1f}%;border-radius:99px;background:{bar};transition:width .3s;"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:.72rem;color:#71717A;margin-top:.35rem;">
+    <span>0%</span><span>Ngưỡng cảnh báo {threshold:.0%}</span><span>100%</span>
+  </div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
         if prob >= threshold:
             st.error("⚠️ NGUY CƠ HUỶ CAO — nên yêu cầu cọc / xác nhận lại trước check-in.")
         else:
