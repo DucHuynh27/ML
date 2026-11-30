@@ -1,0 +1,416 @@
+/* ============================================================
+   Hotel Booking — deck theme
+   shadcn-ui / Vercel aesthetic · LIGHT MODE
+   tokens: bg #FFFFFF · card #FAFAFA · border #E4E4E7
+           fg #09090B · muted #71717A · accent #0070F3
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;
+  --card: #fafafa;
+  --card-2: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --fg: #09090b;
+  --muted: #71717a;
+  --muted-2: #a1a1aa;
+  --accent: #0070f3;
+  --ok: #059669;
+  --bad: #dc2626;
+  --warn: #d97706;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* ---------- base ---------- */
+.slidev-layout {
+  font-family: 'Inter', 'Be Vietnam Pro', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 2rem 2.6rem;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3,
+.slidev-layout h4 {
+  font-family: 'Inter', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+/* action title: to, đậm, không gạch chân */
+.slidev-layout h2 {
+  font-size: 1.52rem;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+.slidev-layout h2::after { display: none; }
+
+.slidev-layout h3 { font-size: 1.05rem; font-weight: 600; }
+.slidev-layout h4 { font-size: 0.92rem; font-weight: 600; letter-spacing: -0.01em; }
+
+.slidev-layout strong { color: var(--fg); font-weight: 600; }
+.slidev-layout a { color: var(--accent); text-decoration: none; }
+.slidev-layout em { color: var(--muted); }
+
+/* inline code */
+.slidev-layout :not(pre) > code {
+  background: var(--card-2);
+  border: 1.5px solid var(--border);
+  color: var(--fg);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82em;
+  padding: 0.05em 0.34em;
+  border-radius: 6px;
+}
+.slidev-layout .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* code block: vẫn nền tối, viền sáng bao quanh */
+.slidev-layout pre {
+  background: #1e1e1e !important;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem !important;
+  box-shadow: var(--shadow);
+}
+.slidev-layout pre code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+/* bullet: gạch mono */
+.slidev-layout ul { list-style: none; padding-left: 0; }
+.slidev-layout ul > li { position: relative; padding-left: 1.35rem; margin: 0.35rem 0; }
+.slidev-layout ul > li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  transform: none;
+  color: var(--muted-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* blockquote */
+.slidev-layout blockquote {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.68rem 1rem;
+  color: var(--muted);
+  font-style: normal;
+  box-shadow: var(--shadow);
+}
+.slidev-layout blockquote p { color: inherit; }
+
+/* ---------- lớp "navy" cũ giờ cũng là nền sáng ---------- */
+.slidev-layout.navy {
+  background: var(--bg);
+  color: var(--fg);
+}
+.slidev-layout.navy::before { display: none; }
+.slidev-layout.navy h1,
+.slidev-layout.navy h2,
+.slidev-layout.navy h3,
+.slidev-layout.navy h4 { color: var(--fg); }
+.slidev-layout.navy strong { color: var(--fg); }
+.slidev-layout.navy .muted { color: var(--muted); }
+.slidev-layout.navy blockquote {
+  background: var(--card);
+  border-color: var(--border);
+  border-left-color: var(--accent);
+  color: var(--muted);
+}
+
+/* ---------- cover ---------- */
+.slidev-layout.cover {
+  background:
+    radial-gradient(52% 46% at 96% 100%, rgba(0, 112, 243, 0.08), transparent 62%),
+    radial-gradient(40% 40% at 2% 0%, rgba(9, 9, 11, 0.025), transparent 60%),
+    var(--bg);
+  padding: 2.9rem 3.1rem;
+  text-align: left;
+}
+.slidev-layout.cover h1 {
+  font-size: 2.55rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 0.55rem 0 0.7rem;
+}
+.slidev-layout.cover h1 strong { color: var(--fg); font-weight: 600; }
+.slidev-layout.cover p,
+.slidev-layout.cover strong { color: var(--muted); font-weight: 500; }
+.slidev-layout.cover .pill {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+}
+.slidev-layout.cover .cover-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 4.4rem;
+  font-weight: 500;
+  color: var(--fg);
+  letter-spacing: -0.05em;
+}
+.slidev-layout.cover .cover-cap { color: var(--muted); }
+
+/* ---------- section divider ---------- */
+.slidev-layout.section {
+  background: var(--bg);
+  justify-content: center;
+  text-align: left;
+}
+.slidev-layout.section h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+.slidev-layout.section .idx {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 7rem;
+  font-weight: 500;
+  line-height: 0.9;
+  color: #efeff2;
+  letter-spacing: -0.05em;
+}
+.slidev-layout.section .idx::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: var(--accent);
+}
+.slidev-layout.section .sub { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- big number ---------- */
+.big-stat {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 5.4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--fg);
+}
+.stat-row .unit { color: var(--muted); }
+
+/* ---------- layout helpers ---------- */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; align-items: center; }
+.grid-2.text-left { align-items: start; }
+.grid-w-55 { grid-template-columns: 0.92fr 1.08fr; }
+.grid-w-60 { grid-template-columns: 0.82fr 1.18fr; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.4rem;
+  align-items: center;
+}
+.grid-12 > .c3 { grid-column: span 3; }
+.grid-12 > .c4 { grid-column: span 4; }
+.grid-12 > .c5 { grid-column: span 5; }
+.grid-12 > .c6 { grid-column: span 6; }
+.grid-12 > .c7 { grid-column: span 7; }
+.grid-12 > .c8 { grid-column: span 8; }
+.grid-12 > .c9 { grid-column: span 9; }
+.mt-2 { margin-top: 0.5rem; } .mt-4 { margin-top: 1.1rem; }
+.mt-6 { margin-top: 1.7rem; } .mt-8 { margin-top: 2.3rem; }
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.72rem 1rem;
+  box-shadow: var(--shadow);
+}
+.card.wine { border-left: 4px solid var(--bad); }
+.card.green { border-left: 4px solid var(--ok); }
+.card.plain { border-left: 2px solid var(--border); }
+.card h4 { margin: 0 0 0.25rem; font-size: 0.92rem; }
+.card p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.card .num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.card.wine .num { color: var(--bad); }
+.card.green .num { color: var(--ok); }
+
+/* ---------- chart ---------- */
+.chart-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: var(--shadow);
+}
+.chart-card img { display: block; width: 100%; border-radius: 4px; }
+.chart-card .cap {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding-top: 6px;
+}
+
+/* ---------- pill / badge ---------- */
+.pill {
+  display: inline-block;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+}
+.badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  background: var(--card-2);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+}
+.badge.wine { background: rgba(220, 38, 38, 0.06); border-color: rgba(220, 38, 38, 0.28); color: #b91c1c; }
+.badge.green { background: rgba(5, 150, 105, 0.07); border-color: rgba(5, 150, 105, 0.28); color: #047857; }
+.badge.navy { background: var(--card-2); color: var(--muted); }
+
+/* ---------- steps (agenda) ---------- */
+.steps { display: flex; align-items: stretch; gap: 0.55rem; }
+.steps .step {
+  flex: 1;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 0.95rem;
+  box-shadow: var(--shadow);
+}
+.steps .step .k {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 500;
+}
+.steps .step h4 { margin: 0.3rem 0 0.3rem; font-size: 0.98rem; }
+.steps .step p { margin: 0; font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+.steps .arrow { align-self: center; color: var(--muted-2); font-size: 1.2rem; }
+.steps.vertical { flex-direction: column; gap: 0.65rem; }
+.steps.vertical .step { flex: none; border-left: 3px solid var(--accent); }
+
+/* ---------- table ---------- */
+table { font-size: 0.85rem; width: 100%; border-collapse: collapse; }
+th {
+  text-align: left;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+  padding: 0.45rem 0.5rem;
+  font-weight: 500;
+}
+td {
+  padding: 0.42rem 0.5rem;
+  border-bottom: 1px solid var(--card-2);
+  color: var(--fg);
+}
+tr.best td {
+  background: rgba(0, 112, 243, 0.06);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- closing ---------- */
+.closing {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--border);
+}
+.closing .takeaway {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.closing .takeaway strong { color: var(--accent); font-weight: 600; }
+.closing .thanks {
+  margin-top: 0.25rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.closing .qr { display: flex; align-items: center; gap: 0.55rem; }
+.closing .qr img {
+  width: 4.1rem;
+  height: 4.1rem;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: #fff;
+  padding: 3px;
+}
+.closing .qr-cap { font-size: 0.62rem; line-height: 1.35; color: var(--muted); }
+.closing .qr-cap .mono { font-size: 0.62rem; color: var(--muted); }
+
+/* ---------- slide nhúng app ---------- */
+.slidev-layout.live-slide { padding: 0 !important; background: #fff; }
+.slidev-layout.live-slide > div { height: 100%; position: relative; z-index: 5; }
+.slidev-page:has(.live-slide) .deck-footer { display: none; }
+
+/* ---------- helper ---------- */
+.lead { font-size: 0.98rem; line-height: 1.6; }
+.small { font-size: 0.76rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.rule { height: 1px; background: var(--border); margin: 1rem 0; }
+.kpi-list { display: flex; flex-direction: column; gap: 0.38rem; }
+.kpi-list .card { padding: 0.55rem 0.85rem; }
+.kpi-list .card .num { font-size: 1.28rem; }
+.kpi-list .card h4 { margin-bottom: 0.15rem; }
+
+/* ============================================================
+   Inline style còn sót từ bản navy cũ — map sang token light
+   ============================================================ */
+.slidev-layout [style*="Playfair"] {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.slidev-layout [style*="color:#9fb3c8"] { color: var(--muted) !important; }
+.slidev-layout [style*="color:#c9a227"] { color: var(--accent) !important; }
+.slidev-layout [style*="color:#f0d98a"] { color: var(--accent) !important; }
+.slidev-layout [style*="color:#fff"] { color: var(--fg) !important; }
+.closing { border-top-color: var(--border) !important; }

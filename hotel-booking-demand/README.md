@@ -47,3 +47,13 @@ hotel-booking-demand/
 ## Lưu ý
 - Cần chạy notebook **ít nhất 1 lần** trước khi mở GUI (để có `best_model.pkl`).
 - `hotel_clean.csv` là **một bản chuẩn duy nhất** (119.208 dòng) — dùng chung cho cả nhóm.
+
+## Slide thuyết trình (Slidev)
+```bash
+cd slides
+pnpm install
+pnpm slides        # xem slide (http://localhost:3030)
+pnpm export:pdf    # xuất PDF
+pnpm export:pptx   # xuất PowerPoint (giữ speaker notes)
+```
+Chi tiết xem `slides/README.md`. Kịch bản nói từng slide: `KICH_BAN_THUYET_TRINH.md`.
