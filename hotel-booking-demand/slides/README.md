@@ -61,7 +61,8 @@ slides/
 ├─ public/qr-repo.png         # QR mã nguồn cho slide kết luận (segno, offline)
 └─ scripts/
    ├─ screenshot-gui.mjs      # chụp ảnh app Streamlit (cần app đang chạy)
-   └─ build_risk_grid.py      # sinh lại data/risk_grid.js từ best_model.pkl
+   ├─ build_risk_grid.py      # sinh lại data/risk_grid.js từ best_model.pkl
+   └─ rebuild_charts.py       # ⭐ sinh lại 8 biểu đồ theo palette shadcn/Vercel
 ```
 
 ## Quy ước thiết kế (giữ được sự nhất quán)
@@ -166,6 +167,20 @@ Sinh lại lưới xác suất cho slide tương tác (khi đổi mô hình):
 # chạy từ hotel-booking-demand/
 ../.venv/bin/python slides/scripts/build_risk_grid.py
 ```
+
+## Sinh lại biểu đồ (palette shadcn/Vercel)
+
+8 biểu đồ trong `public/charts/` nền trắng, chữ `#09090B`, lưới `#F0F0F2`, accent `#0070F3`,
+đỏ `#DC2626` (huỷ) — xanh `#059669` (không huỷ). Không invert ảnh để "hợp dark mode".
+
+```bash
+# chạy từ hotel-booking-demand/
+../.venv/bin/python slides/scripts/rebuild_charts.py
+```
+
+Script đọc `hotel_clean.csv` + `model_metrics.csv` + `roc_data.json`; confusion matrix của 5 mô hình
+được tái dựng từ metric (test set 23.842 dòng, 8.840 đơn huỷ — stratify, `random_state=42`) nên
+**không cần huấn luyện lại**. Muốn đổi màu: sửa khối `palette` ở đầu script rồi chạy lại.
 
 ## Làm mới ảnh GUI
 

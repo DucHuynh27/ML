@@ -371,7 +371,7 @@ layout: default
 
 <h3>Khách “có nhu cầu” thì ít huỷ hơn</h3>
 
-<div class="grid-2" style="gap:0.8rem">
+<div class="grid-2" style="gap:0.8rem;align-items:stretch">
   <KpiCard v-click value="21,8%" label="Có yêu cầu đặc biệt" hint="ít huỷ hơn" tone="green" />
   <KpiCard v-click value="47,8%" label="Không yêu cầu" hint="huỷ nhiều gấp đôi" tone="wine" />
 </div>
@@ -518,10 +518,10 @@ layout: default
 <div>
 
 <div class="grid-2" style="gap:0.8rem">
-  <KpiCard v-click value="0,764" label="F1-score (best)" hint="Random Forest" />
-  <KpiCard v-click value="0,909" label="ROC-AUC" hint="phân biệt tốt" />
-  <KpiCard v-click value="0,778" label="Recall" hint="bắt được đơn huỷ" tone="green" />
-  <KpiCard v-click value="0,822" label="Accuracy" hint="độ chính xác chung" />
+  <KpiCard value="0,764" label="F1-score (best)" hint="Random Forest" />
+  <KpiCard value="0,909" label="ROC-AUC" hint="phân biệt tốt" />
+  <KpiCard value="0,778" label="Recall" hint="bắt được đơn huỷ" tone="green" />
+  <KpiCard value="0,822" label="Accuracy" hint="độ chính xác chung" />
 </div>
 
 <p class="small mt-2">Nhóm thử <strong>5 mô hình</strong> (Logistic Regression, Decision Tree, Random Forest, KNN, Gradient Boosting) — cùng pipeline, cùng tập dữ liệu. Vì mục tiêu là <strong>không bỏ sót đơn có nguy cơ huỷ</strong>, nhóm ưu tiên <strong>F1 &amp; ROC-AUC</strong> hơn accuracy thuần.</p>
