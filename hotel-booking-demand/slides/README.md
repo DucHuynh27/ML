@@ -14,6 +14,10 @@ pnpm install            # hoặc: npm install
 pnpm exec playwright install chromium   # cho việc xuất PDF/PPTX
 ```
 
+> Cần **Node.js** trong PATH. Nếu dùng flake/direnv của repo: `flake.nix` đã thêm `nodejs_24` →
+> chạy `direnv reload` (hoặc mở terminal mới) rồi `node -v` là thấy. Không dùng direnv thì có thể
+> `nix shell nixpkgs#nodejs -c pnpm slides`.
+
 ## Xem slide (có animation, kèm speaker notes)
 
 ```bash

@@ -85,6 +85,8 @@
               (with python.pkgs; [
                 venvShellHook
                 pip
+                # Node cho Slidev (pnpm slides / export PDF-PPTX)
+                pkgs.nodejs_24
 
                 # Add whatever else you'd like here.
                 # pkgs.basedpyright
