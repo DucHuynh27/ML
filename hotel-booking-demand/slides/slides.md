@@ -470,8 +470,8 @@ layout: default
 </div>
 
 <div class="card mt-2" v-click>
-  <h4><code>is_room_changed</code></h4>
-  <p>Khách từng bị đổi loại phòng → dấu hiệu bất mãn.</p>
+  <h4><code>cancel_history_ratio</code></h4>
+  <p>Khách từng huỷ nhiều lần → rủi ro tái phạm.</p>
 </div>
 
 <div class="card mt-2" v-click>
@@ -488,7 +488,6 @@ layout: default
 <tr><td><code>expected_revenue</code></td><td>Đơn này đáng bao nhiêu tiền?</td></tr>
 <tr><td><code>lead_time_group</code></td><td>Đặt trước lâu hay sát ngày?</td></tr>
 <tr><td><code>arrival_season</code></td><td>Có yếu tố mùa vụ không?</td></tr>
-<tr><td><code>is_room_changed</code></td><td>Khách có bị đổi phòng?</td></tr>
 <tr><td><code>has_special_requests</code></td><td>Khách có gắn kết với đơn?</td></tr>
 <tr><td><code>cancel_history_ratio</code></td><td>Khách từng huỷ nhiều chưa?</td></tr>
 <tr><td><code>weekend_ratio</code></td><td>Đơn thiên về cuối tuần?</td></tr>
@@ -514,17 +513,17 @@ layout: default
 <div>
 
 <div class="grid-2" style="gap:0.8rem">
-  <KpiCard value="0,764" label="F1-score (best)" hint="Random Forest" />
-  <KpiCard value="0,909" label="ROC-AUC" hint="phân biệt tốt" />
-  <KpiCard value="0,778" label="Recall" hint="bắt được đơn huỷ" tone="green" />
-  <KpiCard value="0,822" label="Accuracy" hint="độ chính xác chung" />
+  <KpiCard value="0,751" label="F1-score (best)" hint="Random Forest" />
+  <KpiCard value="0,899" label="ROC-AUC" hint="phân biệt tốt" />
+  <KpiCard value="0,764" label="Recall" hint="bắt được đơn huỷ" tone="green" />
+  <KpiCard value="0,812" label="Accuracy" hint="độ chính xác chung" />
 </div>
 
 <p class="small mt-2">Nhóm thử <strong>5 mô hình</strong> (Logistic Regression, Decision Tree, Random Forest, KNN, Gradient Boosting) — cùng pipeline, cùng tập dữ liệu. Vì mục tiêu là <strong>không bỏ sót đơn có nguy cơ huỷ</strong>, nhóm ưu tiên <strong>F1 &amp; ROC-AUC</strong> hơn accuracy thuần.</p>
 
 <div class="card plain mt-2">
   <h4>Chọn theo F1, không theo accuracy</h4>
-  <p>KNN có accuracy 0,8284 (cao nhất) nhưng F1 chỉ 0,7577 → bỏ sót nhiều đơn huỷ. Random Forest cân bằng tốt nhất.</p>
+  <p>KNN có accuracy 0,8216 (cao nhất) nhưng F1 chỉ 0,7444 → bỏ sót nhiều đơn huỷ. Random Forest cân bằng tốt nhất.</p>
 </div>
 
 </div>
@@ -544,7 +543,7 @@ layout: default
 </div>
 
 <!--
-5 mô hình, chọn theo F1 và ROC-AUC. Random Forest thắng với F1 0.764, AUC 0.909. Nhấn: mô hình là công cụ, không phải đích.
+5 mô hình, chọn theo F1 và ROC-AUC. Random Forest thắng với F1 0.751, AUC 0.899. Nhấn: mô hình là công cụ, không phải đích.
 -->
 
 ---
@@ -561,16 +560,16 @@ layout: default
 <table class="mt-2" style="font-size:0.78rem">
 <thead><tr><th>#</th><th>Biến</th><th>Mức đóng góp</th></tr></thead>
 <tbody>
-<tr class="best"><td>1</td><td><code>deposit_type</code></td><td>24,85%</td></tr>
-<tr><td>2</td><td><code>country</code></td><td>13,57%</td></tr>
-<tr><td>3</td><td><code>lead_time</code></td><td>10,52%</td></tr>
-<tr><td>4</td><td><code>customer_type</code></td><td>8,80%</td></tr>
-<tr><td>5</td><td><code>is_room_changed</code></td><td>7,95%</td></tr>
+<tr class="best"><td>1</td><td><code>deposit_type</code></td><td>26,42%</td></tr>
+<tr><td>2</td><td><code>country</code></td><td>15,52%</td></tr>
+<tr><td>3</td><td><code>lead_time</code></td><td>12,66%</td></tr>
+<tr><td>4</td><td><code>customer_type</code></td><td>8,99%</td></tr>
+<tr><td>5</td><td><code>lead_time_group</code></td><td>5,39%</td></tr>
 </tbody>
 </table>
 
 <blockquote class="mt-2">
-  <code>deposit_type</code> và <code>lead_time</code> nằm trong top đầu — <strong>khớp đúng</strong> kết luận từ EDA.
+  <code>deposit_type</code> dẫn đầu; <code>lead_time</code> và <code>lead_time_group</code> cùng nhóm tín hiệu — <strong>khớp đúng</strong> kết luận từ EDA.
 </blockquote>
 
 </div>
@@ -590,7 +589,7 @@ layout: default
 </div>
 
 <!--
-Điểm chốt: mô hình xác nhận insight. deposit_type dẫn đầu 24,85% — trùng với EDA. Vậy chiến lược có cơ sở vững.
+Điểm chốt: mô hình xác nhận insight. deposit_type dẫn đầu 26,42% — trùng với EDA. Vậy chiến lược có cơ sở vững.
 -->
 
 ---
@@ -802,8 +801,7 @@ class: navy
 <RiskSimulator class="mt-2" />
 
 <!--
-Phần gây ấn tượng mạnh: mời thầy/cô kéo thanh "Số ngày đặt trước" từ 30 → 360 và xem xác suất leo từ ~25% lên ~60%.
-Đổi sang "Non Refund" → gần 100%. Đây là tương tác thật, tính bằng mô hình đã train (không phải hình vẽ).
+Phần gây ấn tượng mạnh: giữ "No Deposit" rồi kéo "Số ngày đặt trước" từ 30 → 360, xác suất leo từ ~46% lên ~60%. Đổi "Hình thức cọc" sang Non Refund → nhảy lên ~92%; còn Refundable ~67%. Đây là tương tác thật, tính bằng mô hình đã train (không phải hình vẽ).
 -->
 
 ---
@@ -851,17 +849,17 @@ class: navy
 <table class="mt-6">
 <thead><tr><th>Mô hình</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead>
 <tbody>
-<tr class="best"><td>Random Forest</td><td>0,8220</td><td>0,7509</td><td>0,7779</td><td>0,7642</td><td>0,9091</td></tr>
-<tr><td>KNeighbors (KNN)</td><td>0,8284</td><td>0,7950</td><td>0,7238</td><td>0,7577</td><td>0,8878</td></tr>
-<tr><td>Decision Tree</td><td>0,8148</td><td>0,7364</td><td>0,7794</td><td>0,7573</td><td>0,9020</td></tr>
-<tr><td>Gradient Boosting</td><td>0,8282</td><td>0,8053</td><td>0,7077</td><td>0,7533</td><td>0,9050</td></tr>
-<tr><td>Logistic Regression</td><td>0,7988</td><td>0,7128</td><td>0,7662</td><td>0,7385</td><td>0,8891</td></tr>
+<tr class="best"><td>Random Forest</td><td>0,8123</td><td>0,7387</td><td>0,7643</td><td>0,7513</td><td>0,8987</td></tr>
+<tr><td>KNeighbors (KNN)</td><td>0,8216</td><td>0,7937</td><td>0,7009</td><td>0,7444</td><td>0,8780</td></tr>
+<tr><td>Decision Tree</td><td>0,8082</td><td>0,7361</td><td>0,7524</td><td>0,7441</td><td>0,8901</td></tr>
+<tr><td>Gradient Boosting</td><td>0,8167</td><td>0,7923</td><td>0,6852</td><td>0,7348</td><td>0,8933</td></tr>
+<tr><td>Logistic Regression</td><td>0,7871</td><td>0,6980</td><td>0,7505</td><td>0,7233</td><td>0,8758</td></tr>
 </tbody>
 </table>
 
 <div class="card mt-4">
   <h4>Vì sao chọn Random Forest dù KNN “đúng” nhiều hơn?</h4>
-  <p>KNN có accuracy 0,8284 &gt; 0,8220 nhưng F1 chỉ 0,7577 và ROC-AUC 0,8878 — bắt sót nhiều đơn huỷ. Với bài toán này, <strong>F1</strong> quan trọng hơn accuracy.</p>
+  <p>KNN có accuracy 0,8216 &gt; 0,8123 nhưng F1 chỉ 0,7444 và ROC-AUC 0,8780 — bắt sót nhiều đơn huỷ. Với bài toán này, <strong>F1</strong> quan trọng hơn accuracy.</p>
 </div>
 
 <div class="small mt-4">Xem số đầy đủ trong <span class="mono">model_metrics.csv</span> sinh ra khi chạy notebook.</div>
@@ -879,7 +877,7 @@ layout: default
 <div class="grid-2 mt-4" style="gap:1rem">
 <div>
 
-<div class="card"><h4>Vì sao bỏ <code>reservation_status</code>?</h4><p>Đó là rò rỉ dữ liệu — ghi trạng thái cuối cùng (Check-Out / Canceled), tức đã biết trước đáp án.</p></div>
+<div class="card"><h4>Vì sao bỏ <code>reservation_status</code> và <code>is_room_changed</code>?</h4><p>Cả hai đều rò rỉ đáp án: <code>reservation_status</code> ghi trạng thái cuối cùng; còn phòng chỉ được gán khi khách tới nên <code>is_room_changed</code> biết kết quả trước khi dự báo.</p></div>
 
 <div class="card mt-2"><h4>Vì sao giữ dòng trùng lặp?</h4><p>Mỗi dòng là một lượt đặt thực. Xoá đi làm tỷ lệ huỷ sai lệch (37% → 27,5%). Đã nêu là hạn chế khi đánh giá.</p></div>
 

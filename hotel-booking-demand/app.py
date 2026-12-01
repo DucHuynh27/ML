@@ -16,7 +16,6 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import seaborn as sns
 import streamlit as st
 
 # ---------- palette shadcn/Vercel ----------
@@ -66,7 +65,7 @@ NUMERIC_FEATURES = ['lead_time','arrival_month_num','arrival_date_day_of_month',
     'stays_in_weekend_nights','stays_in_week_nights','adults','children','babies',
     'is_repeated_guest','previous_cancellations','previous_bookings_not_canceled',
     'booking_changes','days_in_waiting_list','adr','required_car_parking_spaces',
-    'total_of_special_requests','total_nights','expected_revenue','is_room_changed',
+    'total_of_special_requests','total_nights','expected_revenue',
     'total_guests','has_children','has_special_requests','has_previous_cancellations',
     'cancel_history_ratio','adr_per_guest','weekend_ratio','has_agent','has_company']
 
@@ -97,7 +96,6 @@ def add_engineered_features(df):
     out['arrival_month_num'] = out['arrival_date_month'].map(MONTH_TO_NUM).fillna(7).astype(int)
     out['arrival_quarter'] = out['arrival_month_num'].map(_quarter)
     out['arrival_season'] = out['arrival_month_num'].map(_season)
-    out['is_room_changed'] = (out['reserved_room_type'].astype(str) != out['assigned_room_type'].astype(str)).astype(int)
     out['total_guests'] = out['adults'] + out['children'] + out['babies']
     out['has_children'] = ((out['children'] + out['babies']) > 0).astype(int)
     out['has_special_requests'] = (out['total_of_special_requests'] > 0).astype(int)
@@ -248,7 +246,7 @@ with tab3:
     st.subheader("🔮 Nhập 1 đơn đặt phòng để dự báo nguy cơ huỷ")
     opts = {c: sorted(df[c].dropna().astype(str).unique().tolist())
             for c in ["hotel", "meal", "country", "market_segment", "distribution_channel",
-                      "reserved_room_type", "assigned_room_type", "deposit_type", "customer_type"]}
+                      "reserved_room_type", "deposit_type", "customer_type"]}
     with st.form("f"):
         a, b, c = st.columns(3)
         with a:
@@ -270,7 +268,6 @@ with tab3:
             deposit_type = st.selectbox("Hình thức cọc", opts["deposit_type"])
             customer_type = st.selectbox("Loại khách", opts["customer_type"])
             reserved_room_type = st.selectbox("Phòng đặt", opts["reserved_room_type"])
-            assigned_room_type = st.selectbox("Phòng xếp", opts["assigned_room_type"])
             spec_req = st.number_input("Yêu cầu đặc biệt", 0, 5, 0)
             prev_cancel = st.number_input("Số lần huỷ trước", 0, 30, 0)
             prev_ok = st.number_input("Số lần ở thành công", 0, 50, 0)
@@ -285,7 +282,7 @@ with tab3:
             "meal": meal, "country": country, "market_segment": market_segment,
             "distribution_channel": distribution_channel, "is_repeated_guest": 0,
             "previous_cancellations": prev_cancel, "previous_bookings_not_canceled": prev_ok,
-            "reserved_room_type": reserved_room_type, "assigned_room_type": assigned_room_type,
+            "reserved_room_type": reserved_room_type,
             "booking_changes": 0, "deposit_type": deposit_type, "agent": 0, "company": 0,
             "days_in_waiting_list": 0, "customer_type": customer_type, "adr": adr,
             "required_car_parking_spaces": 0, "total_of_special_requests": spec_req,
