@@ -250,7 +250,7 @@ layout: default
 </div>
 
 <!--
-Ba điểm cần nhấn: thiếu dữ liệu, bỏ leakage, giữ trùng lặp. Nếu xoá trùng lặp, tỷ lệ huỷ tụt từ 37% xuống 27,5% — sai lệch câu chuyện.
+Ba điểm cần nhấn: thiếu dữ liệu, bỏ leakage, giữ trùng lặp. Nếu xoá trùng lặp, bản sạch chỉ còn 86.970 dòng và tỷ lệ huỷ tụt từ 37,08% xuống 27,3% — sai lệch câu chuyện.
 -->
 
 ---
@@ -879,7 +879,7 @@ layout: default
 
 <div class="card"><h4>Vì sao bỏ <code>reservation_status</code> và <code>is_room_changed</code>?</h4><p>Cả hai đều rò rỉ đáp án: <code>reservation_status</code> ghi trạng thái cuối cùng; còn phòng chỉ được gán khi khách tới nên <code>is_room_changed</code> biết kết quả trước khi dự báo.</p></div>
 
-<div class="card mt-2"><h4>Vì sao giữ dòng trùng lặp?</h4><p>Mỗi dòng là một lượt đặt thực. Xoá đi làm tỷ lệ huỷ sai lệch (37% → 27,5%). Đã nêu là hạn chế khi đánh giá.</p></div>
+<div class="card mt-2"><h4>Vì sao giữ dòng trùng lặp?</h4><p>Mỗi dòng là một lượt đặt thực. Xoá đi, bản sạch còn 86.970 dòng và tỷ lệ huỷ sai lệch hẳn (37,08% → 27,3%). Đã nêu là hạn chế khi đánh giá.</p></div>
 
 <div class="card mt-2"><h4>Vì sao chọn Random Forest?</h4><p>Cân bằng tốt nhất giữa F1 và ROC-AUC: bắt được nhiều đơn huỷ mà vẫn ít báo động sai.</p></div>
 
