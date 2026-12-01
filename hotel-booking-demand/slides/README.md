@@ -67,7 +67,7 @@ slides/
 ├─ export/                    # ⭐ file đi nộp: PDF + PPTX (sinh bởi pnpm export:*)
 └─ scripts/
    ├─ screenshot-gui.mjs      # chụp ảnh app Streamlit (cần app đang chạy)
-   ├─ build_risk_grid.py      # sinh lại data/risk_grid.js từ best_model.pkl
+   ├─ build_risk_grid.py      # sinh lại data/risk_grid.js từ best_model.pkl (dùng ../features.py)
    └─ rebuild_charts.py       # ⭐ sinh lại 8 biểu đồ theo palette shadcn/Vercel
 ```
 

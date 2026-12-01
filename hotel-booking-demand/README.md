@@ -33,6 +33,12 @@ jupyter lab
 ```
 Mở `Hotel_Booking_Analysis.ipynb` → chọn kernel `hotel-ml` → **Run All**.
 
+Chạy lại toàn bộ notebook không cần mở giao diện (khoảng 1 phút, ghi đè output + artifact):
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 Hotel_Booking_Analysis.ipynb
+```
+
 > Notebook tự phát hiện môi trường: chạy **local** dùng thư mục dự án; chạy trên **Colab** thì mount Drive.
 
 ## Chạy GUI (Streamlit)
@@ -52,6 +58,7 @@ hotel-booking-demand/
 ├─ Hotel_Booking_Analysis.ipynb   # notebook gộp Phần 1–9
 ├─ app.py                              # GUI Streamlit (Phần 8)
 ├─ prepare_clean_data.py               # quy tắc làm sạch chuẩn
+├─ features.py                         # ⭐ feature engineering dùng chung (app.py + script lưới)
 ├─ requirements.txt · README.md
 ├─ dataset/hotel_bookings.csv          # dữ liệu thô (16.8 MB)
 ├─ hotel_clean.csv                     # sinh ra khi chạy notebook (119.208 dòng)
@@ -65,6 +72,9 @@ hotel-booking-demand/
 ## Lưu ý
 - Cần chạy notebook **ít nhất 1 lần** trước khi mở GUI (để có `best_model.pkl`).
 - `hotel_clean.csv` là **một bản chuẩn duy nhất** (119.208 dòng) — dùng chung cho cả nhóm.
+- `features.py` là **bản chuẩn feature engineering**; phải khớp **cell 22** của notebook
+  (notebook giữ bản sao riêng để chạy được trên Colab). Sửa feature thì sửa cả hai chỗ.
+- `is_room_changed` đã bị **bỏ** vì rò rỉ dữ liệu (phòng chỉ được gán khi khách tới).
 
 ## Slide thuyết trình (Slidev)
 ```bash

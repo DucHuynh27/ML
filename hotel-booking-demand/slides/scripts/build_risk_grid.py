@@ -1,6 +1,6 @@
 """Sinh lưới xác suất huỷ cho slide tương tác (components/RiskSimulator.vue).
 
-Chạy từ thư mục hotel-booking-demand/ (cần best_model.pkl + app.py):
+Chạy từ thư mục hotel-booking-demand/ (cần best_model.pkl; dùng features.py):
     ../.venv/bin/python slides/scripts/build_risk_grid.py
 
 Kết quả: slides/data/risk_grid.js
@@ -11,6 +11,7 @@ Kết quả: slides/data/risk_grid.js
 Kịch bản cố định: City Hotel · Online TA · TA/TO · Transient · 2 người lớn · ADR 110€
 """
 import json
+import sys
 from pathlib import Path
 
 import joblib
@@ -20,11 +21,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]        # hotel-booking-demand/
 OUT = Path(__file__).resolve().parents[1] / "data" / "risk_grid.js"
 
-# --- lấy lại hàm feature engineering từ app.py để bảo đảm giống GUI ---
-src = (ROOT / "app.py").read_text(encoding="utf-8")
-ns = {"pd": pd, "np": np}
-exec(src[src.index("MONTH_TO_NUM"):src.index("# ============================ LOAD")], ns)
-add_engineered_features = ns["add_engineered_features"]
+# --- dùng chung module feature engineering với GUI (KHÔNG exec cắt chuỗi nữa) ---
+sys.path.insert(0, str(ROOT))
+from features import add_engineered_features  # noqa: E402
 
 bundle = joblib.load(ROOT / "best_model.pkl")
 model, INPUT = bundle["model"], bundle["input_features"]
