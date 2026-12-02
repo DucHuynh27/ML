@@ -198,6 +198,30 @@ with tab2:
     if not fi.empty:
         st.dataframe(fi.head(15), width='stretch', hide_index=True)
 
+# ---------- nhãn tiếng Việt cho các mã viết tắt tiếng Anh trong form ----------
+# format_func chỉ đổi CHỮ HIỂN THỊ; giá trị gửi vào model vẫn là mã gốc (BB, Online TA, A…).
+MEAL_LABELS = {
+    "BB": "BB — chỉ ăn sáng",
+    "HB": "HB — sáng + 1 bữa chính",
+    "FB": "FB — sáng + trưa + tối",
+    "SC": "SC — tự nấu, không ăn",
+    "Undefined": "Undefined — không xác định",
+}
+
+MARKET_SEGMENT_LABELS = {
+    "Aviation": "Aviation — hàng không",
+    "Complementary": "Complementary — miễn phí",
+    "Corporate": "Corporate — doanh nghiệp",
+    "Direct": "Direct — đặt trực tiếp",
+    "Groups": "Groups — đoàn/nhóm",
+    "Offline TA/TO": "Offline TA/TO — đại lý offline",
+    "Online TA": "Online TA — đại lý online (OTA)",
+    "Undefined": "Undefined — không xác định",
+}
+
+# Dữ liệu đã ẩn danh hoá loại phòng (chỉ còn ký hiệu A–L, không có nghĩa công khai)
+ROOM_TYPE_LABELS = {t: f"Loại {t}" for t in "ABCDEFGHL"}
+
 # ============================ TAB 3 ============================
 with tab3:
     st.subheader("🔮 Nhập 1 đơn đặt phòng để dự báo nguy cơ huỷ")
@@ -217,14 +241,17 @@ with tab3:
         with b:
             children = st.number_input("Trẻ em", 0, 10, 0)
             babies = st.number_input("Em bé", 0, 5, 0)
-            meal = st.selectbox("Bữa ăn", opts["meal"])
+            meal = st.selectbox("Bữa ăn", opts["meal"],
+                                format_func=lambda v: MEAL_LABELS.get(v, v))
             country = st.selectbox("Quốc gia", opts["country"])
-            market_segment = st.selectbox("Phân khúc", opts["market_segment"])
+            market_segment = st.selectbox("Phân khúc", opts["market_segment"],
+                                          format_func=lambda v: MARKET_SEGMENT_LABELS.get(v, v))
             distribution_channel = st.selectbox("Kênh", opts["distribution_channel"])
         with c:
             deposit_type = st.selectbox("Hình thức cọc", opts["deposit_type"])
             customer_type = st.selectbox("Loại khách", opts["customer_type"])
-            reserved_room_type = st.selectbox("Phòng đặt", opts["reserved_room_type"])
+            reserved_room_type = st.selectbox("Phòng đặt", opts["reserved_room_type"],
+                                              format_func=lambda v: ROOM_TYPE_LABELS.get(v, v))
             spec_req = st.number_input("Yêu cầu đặc biệt", 0, 5, 0)
             prev_cancel = st.number_input("Số lần huỷ trước", 0, 30, 0)
             prev_ok = st.number_input("Số lần ở thành công", 0, 50, 0)

@@ -48,7 +48,7 @@ async function pick(label, value) {
   throw new Error(`Không chọn được option "${value}" cho "${label}" (n=${n})`)
 }
 
-await pick('Phân khúc', 'Online TA')
+await pick('Phân khúc', 'Online TA — đại lý online (OTA)')
 await pick('Kênh', 'TA/TO')
 await pick('Loại khách', 'Transient')
 await pick('Hình thức cọc', 'No Deposit')
